@@ -23,11 +23,13 @@ public final class DriverFactory {
         ChromeOptions opcoes = new ChromeOptions();
         // Com janela, depois do login com a senha pública "secret_sauce", o Chrome
         // abre o modal "Mude sua senha" (senha encontrada em vazamento de dados) sobre
-        // a página, e os cliques seguintes não chegam à aplicação: o CheckoutTest
-        // falhava por timeout. Desligar só esta preferência evita o modal (Chrome 159).
+        // a página, e os cliques seguintes não chegam à aplicação. Cada uma das duas
+        // opções abaixo evita o modal sozinha; ficam as duas para uma cobrir a outra
+        // se uma versão futura do Chrome deixar de respeitar alguma (medido no 159).
+        // Desligar o gerenciador de senhas não resolve.
         opcoes.setExperimentalOption("prefs", Map.of(
                 "profile.password_manager_leak_detection", false));
-        opcoes.addArguments("--window-size=1920,1080");
+        opcoes.addArguments("--incognito", "--window-size=1920,1080");
         if (WebConfig.headless()) {
             opcoes.addArguments("--headless");
         }
