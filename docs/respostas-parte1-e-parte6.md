@@ -236,7 +236,7 @@ Este documento apresenta o desafio técnico para candidatos à vaga de Analista 
 
   **Outros usos úteis no dia a dia:**
 
-- Geração de casos de teste e cenários BDD/Gherkin a partir de requisitos, sempre revisados.
+- Geração de casos de teste e cenários em Gherkin a partir de requisitos, sempre revisados.
 
 - Massa de dados sintética e casos de borda.
 
