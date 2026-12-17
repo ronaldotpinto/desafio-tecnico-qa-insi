@@ -1,6 +1,6 @@
-# Desafio técnico de QA
+# Desafio técnico de QA: Insi
 
-Entrega do desafio técnico para a vaga de Analista de Qualidade de Software, de Ronaldo Trindade Pinto. As seis partes do enunciado foram feitas. O código está em Java 21, num projeto Maven com um módulo por parte automatizada.
+Entrega do desafio técnico da Insi para a vaga de Analista de Qualidade de Software, de Ronaldo Trindade Pinto. As seis partes do enunciado foram feitas. O código está em Java 21, num projeto Maven com um módulo por parte automatizada.
 
 Cada parte tem o seu README, com os detalhes: como rodar, decisões e achados. Este arquivo é o ponto de partida.
 
