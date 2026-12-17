@@ -127,7 +127,7 @@ Medição no Chrome 159, em 16/12/2026, com o `CheckoutTest` (2 testes por rodad
 | Sem proteção, em headless | 0 de 6 (3 rodadas) |
 
 - **Se voltar a acontecer.** O sinal é o checkout falhar por timeout só com janela. Se o mesmo teste passar com `-Dheadless=true`, a causa provável é o modal, e vale conferir se a versão do Chrome ainda respeita as duas proteções.
-- **Ponto cego.** A tela salva na falha não deve mostrar o modal: o Selenium captura a página, e o modal pertence à interface do Chrome. Isso vem de como a captura funciona; não foi visto numa falha real.
+- **Ponto cego.** A tela salva na falha não mostra o modal: o Selenium captura a página, e o modal pertence à interface do Chrome. Na falha sem proteção, a imagem salva pelo teste trazia só a página, enquanto a tela do computador mostrava o modal nessa mesma configuração.
 
 ### DNS lento para domínio inexistente (Parte 4)
 
