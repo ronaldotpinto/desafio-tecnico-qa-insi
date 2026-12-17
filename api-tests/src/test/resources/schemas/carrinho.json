@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Carrinho",
+  "type": "object",
+  "required": ["id", "products", "total", "userId", "totalProducts", "totalQuantity"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "userId": { "type": "integer", "minimum": 1 },
+    "total": { "type": "number", "minimum": 0 },
+    "totalProducts": { "type": "integer", "minimum": 0 },
+    "totalQuantity": { "type": "integer", "minimum": 0 },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "price", "quantity", "total"],
+        "properties": {
+          "id": { "type": "integer" },
+          "title": { "type": "string" },
+          "price": { "type": "number", "minimum": 0 },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "total": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
