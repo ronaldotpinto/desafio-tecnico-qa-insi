@@ -1,4 +1,4 @@
-package br.desafio.qa.api.tests;
+package br.desafio.qa.api.steps;
 
 import org.hamcrest.Matcher;
 

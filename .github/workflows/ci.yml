@@ -27,14 +27,17 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Testes
+      - name: Cenários (Cucumber)
         run: mvn -B -ntp -pl api-tests test
-      - name: Publicar relatórios do Surefire
+      # O relatório HTML do Cucumber traz cada passo e, nos cenários que falharam, a última resposta da API.
+      - name: Publicar o relatório do Cucumber e os do Surefire
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: relatorios-api
-          path: api-tests/target/surefire-reports/
+          path: |
+            api-tests/target/cucumber/
+            api-tests/target/surefire-reports/
           if-no-files-found: warn
           retention-days: 14
 
