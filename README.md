@@ -9,11 +9,11 @@ Cada parte tem o seu README, com os detalhes: como rodar, decisões e achados. E
 | Parte | Tema | Onde está |
 |---|---|---|
 | 1 | Questões teóricas | [docs/respostas-parte1-e-parte6.md](docs/respostas-parte1-e-parte6.md) (também em [PDF](docs/respostas-parte1-e-parte6.pdf)) |
-| 2 | Testes de API na DummyJSON, com REST Assured e Service Objects | [api-tests](api-tests/README.md) |
-| 3 | Testes web no SauceDemo, com Selenium e Page Objects | [web-tests](web-tests/README.md) |
+| 2 | Testes de API na DummyJSON, em Gherkin, com Cucumber, REST Assured e Service Objects | [api-tests](api-tests/README.md) |
+| 3 | Testes web no SauceDemo, em JUnit, com Selenium e Page Objects | [web-tests](web-tests/README.md) |
 | 4 | Validador de e-mails com consulta de MX, em Java puro | [email-validator](email-validator/README.md) |
 | 5 | Teste de carga no BlazeDemo, com JMeter | [performance](performance/README.md) |
-| 6 | Cenários BDD da US-042 (PayPal) e priorização | [docs/parte6-pagamento-paypal.feature](docs/parte6-pagamento-paypal.feature) e a resposta da Parte 6 em [docs/respostas-parte1-e-parte6.md](docs/respostas-parte1-e-parte6.md) |
+| 6 | Cenários em Gherkin da US-042 (PayPal) e priorização | [docs/parte6-pagamento-paypal.feature](docs/parte6-pagamento-paypal.feature) e a resposta da Parte 6 em [docs/respostas-parte1-e-parte6.md](docs/respostas-parte1-e-parte6.md) |
 
 ## Requisitos
 
@@ -45,10 +45,26 @@ As opções de cada uma estão no README da parte.
 
 | Parte | Resultado |
 |---|---|
-| 2 | 11 testes verdes (17/12/2026) |
+| 2 | 11 cenários verdes (17/12/2026) |
 | 3 | 6 testes verdes com janela e em headless (16/12/2026); de novo em headless em 17/12/2026 |
 | 4 | 62 testes sem rede verdes (17/12/2026). Os 7 que consultam o DNS de verdade passaram em 5 de 6 rodadas (16/12/2026), por causa do roteador |
 | 5 | 615 requisições em 180 s, 0 erros, mediana 415 ms, P95 2460 ms, P99 7156 ms, 3,37 req/s (16/12/2026) |
+
+## Duas formas de escrever os testes
+
+A Parte 2 está em Gherkin com Cucumber, e a Parte 3, em JUnit com nomes descritivos. A diferença é proposital, para mostrar as duas abordagens lado a lado.
+
+| | Gherkin com Cucumber (Parte 2) | JUnit com nomes descritivos (Parte 3) |
+|---|---|---|
+| Quem lê | Qualquer pessoa do time, inclusive de negócio: a funcionalidade é o documento | Quem programa: o nome do teste resume o comportamento, e o código mostra o resto |
+| Cenário com várias etapas | Cada etapa é um passo; os passos "Dado" montam o estado, e cada cenário é independente | O estado fica no próprio teste, ou os testes passam a depender da ordem, como o fluxo da Parte 2 dependia antes da conversão |
+| Reuso | Passos reaproveitados entre cenários, tabelas de dados e Esquema do Cenário com Exemplos | Métodos auxiliares e testes parametrizados do JUnit |
+| Seleção | Tags no cenário (`@caracterizacao`, `@contrato`) | Tags do JUnit (`@Tag`) |
+| Evidência na falha | Relatório HTML com cada passo e a resposta da API anexada | Relatório do Surefire e a tela salva em `target/screenshots` |
+| Custo | Uma camada a mais: a frase do passo, a definição em Java e o estado compartilhado. O compilador não confere a ligação entre frase e código: um passo sem definição só aparece na execução | Nenhuma camada extra: o compilador e a IDE cobrem tudo |
+| Risco | Passos escritos como roteiro de cliques ou de chamadas HTTP, que viram código disfarçado de texto | Nomes vagos, que obrigam a ler o código para saber o que se testa |
+
+**Critério:** Gherkin quando o cenário descreve uma regra de negócio que alguém de fora do código precisa ler, ou um fluxo de etapas encadeadas, como o do enunciado na Parte 2. JUnit quando o público é o time técnico e o valor está no controle fino da automação, como as esperas e a resiliência da interface na Parte 3. Num projeto real, essa escolha seria do time para cada suíte.
 
 ## Achados
 
@@ -60,5 +76,5 @@ As opções de cada uma estão no README da parte.
 
 ## Integração contínua
 
-- **[`ci.yml`](.github/workflows/ci.yml)** roda a cada push na `main`, em pull requests e por disparo manual. São três jobs em paralelo, um por parte (API, web em headless e validador), com JDK 21 e cache do Maven. Os relatórios do Surefire são publicados como artefato, e as telas da web só quando há falha. O job do validador também roda a lista de exemplo e publica o CSV. Os testes que consultam o DNS de verdade ficam fora.
+- **[`ci.yml`](.github/workflows/ci.yml)** roda a cada push na `main`, em pull requests e por disparo manual. São três jobs em paralelo, um por parte (API, web em headless e validador), com JDK 21 e cache do Maven. Os relatórios do Surefire e o relatório HTML do Cucumber são publicados como artefato, e as telas da web só quando há falha. O job do validador também roda a lista de exemplo e publica o CSV. Os testes que consultam o DNS de verdade ficam fora.
 - **[`carga-blazedemo.yml`](.github/workflows/carga-blazedemo.yml)** roda o JMeter só por disparo manual, porque carga a cada push contra um site público não é adequado. Usuários, duração e limite de erros são parâmetros, com até 50 usuários. O pacote do JMeter é conferido pelo SHA-512, o job falha se a taxa de erros passar do limite, e o relatório HTML fica como artefato.

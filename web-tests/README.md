@@ -2,6 +2,8 @@
 
 Testes de interface do [SauceDemo](https://www.saucedemo.com/), com Selenium, JUnit e AssertJ, no padrão Page Object Model. Cobrem o login, o carrinho e o checkout completo pedidos no enunciado.
 
+Por que esta parte usa JUnit e a Parte 2 usa Gherkin: ver [Duas formas de escrever os testes](../README.md#duas-formas-de-escrever-os-testes).
+
 ## Como rodar
 
 Na raiz do repositório, com o Google Chrome instalado:
