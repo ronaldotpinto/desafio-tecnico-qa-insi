@@ -8,14 +8,16 @@ Na raiz do repositório:
 
 ```
 mvn -pl email-validator package
-java -jar email-validator/target/email-validator-1.0.0.jar email-validator/exemplos/emails.txt
+java -jar email-validator/target/email-validator-1.0.0.jar email-validator/exemplos/emails.txt --saida email-validator/target/validacao_emails.csv
 ```
 
 Ou, sem gerar o jar:
 
 ```
-mvn -pl email-validator compile exec:java "-Dexec.args=email-validator/exemplos/emails.txt"
+mvn -pl email-validator compile exec:java "-Dexec.args=email-validator/exemplos/emails.txt --saida email-validator/target/validacao_emails.csv"
 ```
+
+Os dois comandos gravam o CSV em `email-validator/target/`, junto dos outros arquivos gerados pela build, para não deixar o arquivo solto na raiz; o `mvn clean` o apaga. Sem `--saida`, o CSV sai na pasta de onde o programa foi chamado, como se espera de uma ferramenta de linha de comando.
 
 | Opção | Efeito |
 |---|---|

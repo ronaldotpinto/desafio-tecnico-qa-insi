@@ -36,7 +36,7 @@ Cada parte também roda sozinha:
 |---|---|
 | 2 | `mvn -pl api-tests test` |
 | 3 | `mvn -pl web-tests test` (com janela; `-Dheadless=true` para rodar sem) |
-| 4 | `mvn -pl email-validator package` e depois `java -jar email-validator/target/email-validator-1.0.0.jar email-validator/exemplos/emails.txt` |
+| 4 | `mvn -pl email-validator package` e depois `java -jar email-validator/target/email-validator-1.0.0.jar email-validator/exemplos/emails.txt --saida email-validator/target/validacao_emails.csv` |
 | 5 | `jmeter -n -t performance/blazedemo.jmx -q performance/relatorio.properties -l performance/resultados.jtl -e -o performance/relatorio` |
 
 As opções de cada uma estão no README da parte.

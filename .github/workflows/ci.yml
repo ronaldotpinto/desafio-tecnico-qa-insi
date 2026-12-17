@@ -92,14 +92,14 @@ jobs:
         run: mvn -B -ntp -pl email-validator package
       # Roda o jar com o DNS do runner. Falha de DNS sai como "Não verificado" no CSV, sem quebrar o job.
       - name: Validar a lista de exemplo
-        run: java -jar email-validator/target/email-validator-1.0.0.jar email-validator/exemplos/emails.txt --saida validacao_emails.csv
+        run: java -jar email-validator/target/email-validator-1.0.0.jar email-validator/exemplos/emails.txt --saida email-validator/target/validacao_emails.csv
       - name: Publicar o CSV e os relatórios do Surefire
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: validador-emails
           path: |
-            validacao_emails.csv
+            email-validator/target/validacao_emails.csv
             email-validator/target/surefire-reports/
           if-no-files-found: warn
           retention-days: 14
