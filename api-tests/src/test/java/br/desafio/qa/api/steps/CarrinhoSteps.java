@@ -13,6 +13,7 @@ import io.cucumber.java.pt.Entao;
 import io.cucumber.java.pt.Quando;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.within;
 
 /** Passos de carrinho. O detalhe HTTP fica no CarrinhoClient (Service Object). */
@@ -30,8 +32,6 @@ public class CarrinhoSteps {
     private final CarrinhoClient carrinhos = new CarrinhoClient();
     private final ProdutoClient produtos = new ProdutoClient();
     private final ContextoDoCenario contexto;
-
-    private List<ItemNovoCarrinho> itensPedidos = List.of();
 
     public CarrinhoSteps(ContextoDoCenario contexto) {
         this.contexto = contexto;
@@ -103,7 +103,7 @@ public class CarrinhoSteps {
     @Entao("cada item tem o título e o preço do produto e a quantidade pedida")
     public void cadaItemCorrespondeAoProduto() {
         Carrinho carrinho = carrinhoDaResposta();
-        Map<Integer, Integer> quantidades = itensPedidos.stream()
+        Map<Integer, Integer> quantidades = contexto.itensPedidos().stream()
                 .collect(Collectors.toMap(ItemNovoCarrinho::id, ItemNovoCarrinho::quantity));
 
         assertThat(carrinho.products()).extracting(ItemCarrinho::id)
@@ -152,7 +152,10 @@ public class CarrinhoSteps {
 
         assertThat(removido.id()).isEqualTo(id);
         assertThat(removido.isDeleted()).isTrue();
-        assertThat(removido.deletedOn()).isNotBlank();
+        // A API devolve a data em ISO 8601, em UTC (ex.: 2026-12-17T15:14:20.492Z).
+        assertThatCode(() -> Instant.parse(removido.deletedOn()))
+                .as("deletedOn é uma data ISO 8601: %s", removido.deletedOn())
+                .doesNotThrowAnyException();
     }
 
     @Entao("a API responde que o carrinho criado não existe")
@@ -162,7 +165,7 @@ public class CarrinhoSteps {
     }
 
     private void criar(int usuario, List<ItemNovoCarrinho> itens) {
-        itensPedidos = itens;
+        contexto.registrarItensPedidos(itens);
         contexto.registrarResposta(carrinhos.criar(new NovoCarrinho(usuario, itens)));
     }
 

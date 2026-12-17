@@ -1,5 +1,6 @@
 package br.desafio.qa.api.steps;
 
+import br.desafio.qa.api.model.ItemNovoCarrinho;
 import br.desafio.qa.api.model.NovoProduto;
 import io.restassured.response.Response;
 
@@ -21,6 +22,7 @@ public class ContextoDoCenario {
     private Response ultimaResposta;
     private Integer totalDoCatalogo;
     private Integer idDoCarrinhoCriado;
+    private List<ItemNovoCarrinho> itensPedidos;
 
     void registrarCadastro(NovoProduto enviado, Response resposta) {
         cadastros.add(new Cadastro(enviado, resposta));
@@ -69,5 +71,16 @@ public class ContextoDoCenario {
 
     void registrarCarrinhoCriado(int id) {
         idDoCarrinhoCriado = id;
+    }
+
+    List<ItemNovoCarrinho> itensPedidos() {
+        if (itensPedidos == null) {
+            throw new IllegalStateException("Nenhum carrinho foi pedido neste cenário");
+        }
+        return itensPedidos;
+    }
+
+    void registrarItensPedidos(List<ItemNovoCarrinho> itens) {
+        itensPedidos = List.copyOf(itens);
     }
 }
