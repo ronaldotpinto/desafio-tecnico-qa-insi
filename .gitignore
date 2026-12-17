@@ -1,0 +1,16 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+*.jtl
+performance/relatorio/
+validacao_emails.csv
+.DS_Store
+
+# fonte local dos documentos; o repositório traz o .md e o .pdf
+*.docx
+
+# contexto local de trabalho
+CLAUDE.md
+.claude/
