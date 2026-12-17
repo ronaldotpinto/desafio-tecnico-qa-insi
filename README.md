@@ -72,7 +72,7 @@ A Parte 2 está em Gherkin com Cucumber, e a Parte 3, em JUnit com nomes descrit
 - **Parte 2: o desconto muda de nome e de precisão.** O `POST /carts/add` devolve `discountedPrice` arredondado para inteiro, e o `GET /carts/{id}` devolve `discountedTotal` com centavos. [Detalhes](api-tests/README.md#o-desconto-muda-de-nome-e-de-precisão).
 - **Parte 3: o modal de senha vazada do Chrome bloqueia o checkout com janela.** A preferência `profile.password_manager_leak_detection=false` e a janela anônima evitam o modal, cada uma sozinha, e as duas ficaram. A medição e o diagnóstico estão no [README da Parte 3](web-tests/README.md#achado-modal-de-senha-vazada-do-chrome).
 - **Parte 4: o roteador leva cerca de 3 s para responder que um domínio não existe.** A espera do DNS foi ajustada para isso, e uma falha de consulta sai como "Não verificado", sem invalidar o e-mail. [Detalhes](email-validator/README.md#comportamentos-observados).
-- **Parte 5: o BlazeDemo ignora o voo escolhido e devolve uma confirmação fixa, e cerca de 4% das respostas levam de 3 a 8 s,** com a demora no servidor. [Detalhes](performance/README.md#comportamentos-do-blazedemo).
+- **Parte 5: o BlazeDemo ignora o voo escolhido e devolve uma confirmação fixa. Na execução de 16/12, cerca de 4% das respostas levaram de 3 a 8 s,** uma cauda que não se repetiu em 17/12, nem a partir da mesma conexão nem a partir da CI. [Comportamentos](performance/README.md#comportamentos-do-blazedemo) e [segunda medição](performance/README.md#segunda-medição-17122026).
 
 ## Integração contínua
 
