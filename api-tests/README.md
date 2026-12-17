@@ -1,6 +1,6 @@
 # Parte 2: testes de API na DummyJSON
 
-Testes da API pública [DummyJSON](https://dummyjson.com), com REST Assured, JUnit e AssertJ. Seguem o fluxo do enunciado: cadastrar dois produtos, criar um carrinho com eles, consultar o carrinho e, como etapa opcional, removê-lo.
+Testes da API pública [DummyJSON](https://dummyjson.com), com REST Assured, JUnit e AssertJ, no padrão Service Object. Seguem o fluxo do enunciado: cadastrar dois produtos, criar um carrinho com eles, consultar o carrinho e, como etapa opcional, removê-lo.
 
 ## Como rodar
 

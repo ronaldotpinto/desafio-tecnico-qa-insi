@@ -9,9 +9,9 @@ Cada parte tem o seu README, com os detalhes: como rodar, decisões e achados. E
 | Parte | Tema | Onde está |
 |---|---|---|
 | 1 | Questões teóricas | [docs/respostas-parte1-e-parte6.md](docs/respostas-parte1-e-parte6.md) (também em [PDF](docs/respostas-parte1-e-parte6.pdf)) |
-| 2 | Testes de API na DummyJSON, com REST Assured | [api-tests](api-tests/README.md) |
+| 2 | Testes de API na DummyJSON, com REST Assured e Service Objects | [api-tests](api-tests/README.md) |
 | 3 | Testes web no SauceDemo, com Selenium e Page Objects | [web-tests](web-tests/README.md) |
-| 4 | Validador de e-mails com consulta de MX | [email-validator](email-validator/README.md) |
+| 4 | Validador de e-mails com consulta de MX, em Java puro | [email-validator](email-validator/README.md) |
 | 5 | Teste de carga no BlazeDemo, com JMeter | [performance](performance/README.md) |
 | 6 | Cenários BDD da US-042 (PayPal) e priorização | [docs/parte6-pagamento-paypal.feature](docs/parte6-pagamento-paypal.feature) e a resposta da Parte 6 em [docs/respostas-parte1-e-parte6.md](docs/respostas-parte1-e-parte6.md) |
 
