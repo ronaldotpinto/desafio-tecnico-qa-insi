@@ -5,6 +5,7 @@ target/
 .vscode/
 *.jtl
 performance/relatorio/
+jmeter.log
 validacao_emails.csv
 .DS_Store
 
