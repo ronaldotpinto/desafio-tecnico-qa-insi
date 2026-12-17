@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: Parte 2 - API (DummyJSON)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Testes
+        run: mvn -B -ntp -pl api-tests test
+      - name: Publicar relatórios do Surefire
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorios-api
+          path: api-tests/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  web:
+    name: Parte 3 - Web (SauceDemo, headless)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # O runner já traz o Chrome; o Selenium Manager baixa o driver compatível.
+      - name: Testes
+        run: mvn -B -ntp -pl web-tests test -Dheadless=true
+      - name: Publicar relatórios do Surefire
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorios-web
+          path: web-tests/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publicar capturas de tela das falhas
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas-web
+          path: web-tests/target/screenshots/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  email:
+    name: Parte 4 - Validador de e-mails
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # Os testes que consultam o DNS de verdade têm a tag "rede" e ficam fora daqui.
+      - name: Testes e empacotamento
+        run: mvn -B -ntp -pl email-validator package
+      # Roda o jar com o DNS do runner. Falha de DNS sai como "Não verificado" no CSV, sem quebrar o job.
+      - name: Validar a lista de exemplo
+        run: java -jar email-validator/target/email-validator-1.0.0.jar email-validator/exemplos/emails.txt --saida validacao_emails.csv
+      - name: Publicar o CSV e os relatórios do Surefire
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: validador-emails
+          path: |
+            validacao_emails.csv
+            email-validator/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14
