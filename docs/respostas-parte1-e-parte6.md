@@ -20,6 +20,22 @@ Este documento apresenta o desafio técnico para candidatos à vaga de Analista 
 
 - O tempo estimado para completar o desafio é de 2 a 3 horas.
 
+**Onde estão as respostas**
+
+As respostas das Partes 1 e 6 estão neste documento. As Partes 2 a 5 pedem código e estão no repositório, uma pasta por parte. Cada pasta tem um README que explica como rodar, o que os testes cobrem, as decisões tomadas e os achados. O [README da raiz do repositório](../README.md) é o índice de tudo.
+
+- **Parte 2:** pasta [api-tests](../api-tests/README.md). Testes da API DummyJSON em Gherkin, em português, executados pelo Cucumber, com REST Assured no padrão Service Object.
+
+- **Parte 3:** pasta [web-tests](../web-tests/README.md). Testes do SauceDemo em JUnit, com Selenium no padrão Page Object Model e apenas esperas explícitas.
+
+- **Parte 4:** pasta [email-validator](../email-validator/README.md). Programa em Java puro que valida a sintaxe dos e-mails, consulta os registros MX no DNS e gera o arquivo validacao_emails.csv.
+
+- **Parte 5:** pasta [performance](../performance/README.md). Plano do JMeter para o BlazeDemo (blazedemo.jmx), com os dois cenários na proporção de 80% e 20%, dados em CSV e a análise do relatório com os números da execução.
+
+- **Parte 6:** arquivo [docs/parte6-pagamento-paypal.feature](parte6-pagamento-paypal.feature), com os mesmos oito cenários da resposta deste documento.
+
+A integração contínua, em [.github/workflows](../.github/workflows), roda as Partes 2, 3 e 4 a cada push na branch main e em cada pull request. O teste de carga da Parte 5 só roda por disparo manual, para não gerar carga num site público a cada alteração.
+
 **Parte 1: Questões Teóricas sobre as Competências da Vaga**
 
 - **Questão 1:** Qual é o principal objetivo da análise de risco no processo de teste?
