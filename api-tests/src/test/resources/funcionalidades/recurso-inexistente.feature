@@ -1,5 +1,4 @@
 # language: pt
-@recurso-inexistente
 Funcionalidade: Consulta de recurso inexistente
   Produto e carrinho seguem a mesma regra quando o id não existe.
 

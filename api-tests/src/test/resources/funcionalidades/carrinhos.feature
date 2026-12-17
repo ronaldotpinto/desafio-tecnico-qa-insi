@@ -1,5 +1,4 @@
 # language: pt
-@carrinhos
 Funcionalidade: Carrinhos
   Criação, consulta e remoção de carrinhos com produtos e carrinhos que
   existem na API, o que permite conferir a correspondência dos dados.

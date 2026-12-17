@@ -35,12 +35,12 @@ mvn -pl api-tests test
 | [Carrinhos](src/test/resources/funcionalidades/carrinhos.feature) | Carrinho com produtos do catálogo devolve os itens e os totais certos; consulta segue o contrato; remoção devolve `isDeleted: true` e a data. |
 | [Consulta de recurso inexistente](src/test/resources/funcionalidades/recurso-inexistente.feature) | Produto e carrinho inexistentes respondem 404 com a mensagem exata, num Esquema do Cenário. |
 
-São 11 cenários, verdes em 17/12/2026. As tags: `@enunciado` marca os cenários pedidos no enunciado, `@caracterizacao` os que afirmam um comportamento da API diferente do esperado, e `@contrato` os que validam o JSON Schema.
+São 11 cenários, verdes em 17/12/2026. As tags marcam só o que atravessa as funcionalidades, já que a área de cada cenário é o próprio arquivo: `@enunciado` marca os cenários pedidos no enunciado, `@caracterizacao` os que afirmam um comportamento da API diferente do esperado, e `@contrato` os que validam o JSON Schema.
 
 ## Decisões
 
 - **Cada cenário monta o próprio estado.** Os passos "Dado" garantem a pré-condição (por exemplo, "Dado que eu cadastrei os produtos notebook e mouse"), e o estado vive no `ContextoDoCenario`, criado de novo a cada cenário pelo PicoContainer. Antes da conversão, o fluxo do enunciado eram três testes JUnit que dependiam da ordem de execução.
-- **Passos em linguagem de negócio.** O caminho e o método HTTP ficam nos Service Objects. O status só aparece no texto onde o enunciado o pede, como o 200 ou 201 da criação.
+- **Passos em linguagem de negócio.** O caminho e o método HTTP ficam nos Service Objects. O status só aparece no texto quando ele é a regra testada: o 200 ou 201 da criação, que o enunciado pede, e o 404 do recurso inexistente.
 - **Recursos do Gherkin usados onde ajudam:** tabela de dados para os itens do carrinho, Esquema do Cenário com Exemplos para a regra do 404, e um tipo de parâmetro (`{produto}`) que transforma "notebook" e "mouse" em produtos da `ProdutoFactory`.
 - **Service Object.** `ProdutoClient` e `CarrinhoClient` escondem os endpoints. O `BaseClient` concentra a URL base, o JSON e o log completo da requisição e da resposta quando uma validação do REST Assured falha.
 - **Massa de dados** com Object Mother (`ProdutoFactory.notebook()`, `mouse()`) e Builder (`ProdutoFactory.umProduto().comPreco(...)`), com título único em cada produto.

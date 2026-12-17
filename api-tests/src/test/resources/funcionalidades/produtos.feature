@@ -1,5 +1,4 @@
 # language: pt
-@produtos
 Funcionalidade: Produtos
   Cadastro e consulta de produtos.
 
