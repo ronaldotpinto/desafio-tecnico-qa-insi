@@ -1,0 +1,14 @@
+teste@exemplo.com
+invalido-email.com
+usuario@dominio.inexistente12345.com
+nome.sobrenome@gmail.com
+Usuario+Filtro@Gmail.com
+contato@example.com
+duas@arrobas@exemplo.com
+.comeca.com.ponto@exemplo.com
+ponto..duplo@exemplo.com
+sem-tld@localhost
+usuario@hifen-.com.br
+usuario@exemplo.c
+"com,virgula"@exemplo.com
+   espacos.nas.bordas@exemplo.com

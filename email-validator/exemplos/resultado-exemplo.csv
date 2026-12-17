@@ -1,0 +1,15 @@
+email,status,motivo
+teste@exemplo.com,Válido,
+invalido-email.com,Inválido,Sintaxe inválida: falta o @
+usuario@dominio.inexistente12345.com,Inválido,Domínio não encontrado
+nome.sobrenome@gmail.com,Válido,
+Usuario+Filtro@Gmail.com,Válido,
+contato@example.com,Inválido,Domínio não aceita e-mails (MX nulo)
+duas@arrobas@exemplo.com,Inválido,Sintaxe inválida: mais de um @
+.comeca.com.ponto@exemplo.com,Inválido,"Sintaxe inválida: ponto no início, no fim ou repetido na parte local"
+ponto..duplo@exemplo.com,Inválido,"Sintaxe inválida: ponto no início, no fim ou repetido na parte local"
+sem-tld@localhost,Inválido,Sintaxe inválida: domínio sem TLD
+usuario@hifen-.com.br,Inválido,Sintaxe inválida: parte do domínio inválida: hifen-
+usuario@exemplo.c,Inválido,Sintaxe inválida: TLD inválido: c
+"""com,virgula""@exemplo.com",Inválido,Sintaxe inválida: caractere não permitido na parte local
+espacos.nas.bordas@exemplo.com,Válido,

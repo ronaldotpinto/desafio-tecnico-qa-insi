@@ -1,0 +1,2 @@
+# O CSV de exemplo é a saída real do validador, com CRLF da RFC 4180.
+email-validator/exemplos/*.csv -text
