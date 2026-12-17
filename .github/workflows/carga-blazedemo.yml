@@ -1,0 +1,83 @@
+# Teste de carga da Parte 5. Só roda por disparo manual: carga a cada push,
+# contra um site público, não é adequado.
+name: Carga BlazeDemo (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      usuarios_busca:
+        description: Usuários no cenário de busca
+        required: true
+        default: '8'
+      usuarios_reserva:
+        description: Usuários no cenário de reserva completa
+        required: true
+        default: '2'
+      duracao:
+        description: Duração em segundos
+        required: true
+        default: '60'
+      limite_erros:
+        description: Taxa de erros (%) acima da qual o job falha
+        required: true
+        default: '1'
+
+permissions:
+  contents: read
+
+jobs:
+  carga:
+    name: Parte 5 - JMeter no BlazeDemo
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      JMETER_VERSAO: 5.6.3
+      # SHA-512 publicado pela Apache para apache-jmeter-5.6.3.tgz
+      JMETER_SHA512: 5978a1a35edb5a7d428e270564ff49d2b1b257a65e17a759d259a9283fc17093e522fe46f474a043864aea6910683486340706d745fcdf3db1505fd71e689083
+      USUARIOS_BUSCA: ${{ inputs.usuarios_busca }}
+      USUARIOS_RESERVA: ${{ inputs.usuarios_reserva }}
+      DURACAO: ${{ inputs.duracao }}
+      LIMITE_ERROS: ${{ inputs.limite_erros }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Conferir os parâmetros
+        run: |
+          for valor in "$USUARIOS_BUSCA" "$USUARIOS_RESERVA" "$DURACAO"; do
+            [[ "$valor" =~ ^[0-9]+$ ]] || { echo "::error::Valor não numérico: $valor"; exit 1; }
+          done
+          [[ "$LIMITE_ERROS" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "::error::Limite de erros inválido: $LIMITE_ERROS"; exit 1; }
+          if (( USUARIOS_BUSCA + USUARIOS_RESERVA > 50 )); then
+            echo "::error::Mais de 50 usuários contra um site público não é adequado."
+            exit 1
+          fi
+      - name: Instalar o JMeter
+        run: |
+          arquivo="apache-jmeter-${JMETER_VERSAO}.tgz"
+          curl -sSfL -o "$RUNNER_TEMP/$arquivo" "https://archive.apache.org/dist/jmeter/binaries/$arquivo"
+          echo "${JMETER_SHA512}  $RUNNER_TEMP/$arquivo" | sha512sum -c -
+          tar -xzf "$RUNNER_TEMP/$arquivo" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/apache-jmeter-${JMETER_VERSAO}/bin" >> "$GITHUB_PATH"
+      - name: Executar o teste
+        run: |
+          jmeter -n -t performance/blazedemo.jmx -q performance/relatorio.properties \
+            -l performance/resultados.jtl -j performance/jmeter.log -e -o performance/relatorio \
+            -Jusuarios_busca="$USUARIOS_BUSCA" -Jusuarios_reserva="$USUARIOS_RESERVA" -Jduracao="$DURACAO"
+      - name: Conferir a taxa de erros
+        run: python3 .github/scripts/conferir_carga.py performance/relatorio/statistics.json
+      - name: Publicar o relatório
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-carga
+          path: |
+            performance/relatorio/
+            performance/resultados.jtl
+            performance/jmeter.log
+          if-no-files-found: warn
+          retention-days: 14
