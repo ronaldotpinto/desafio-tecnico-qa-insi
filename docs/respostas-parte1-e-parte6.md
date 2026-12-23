@@ -42,7 +42,7 @@ A integração contínua, em [.github/workflows](../.github/workflows), roda as 
 
   O principal objetivo é direcionar o esforço de teste para onde uma falha custaria mais, combinando a probabilidade de ocorrência com o impacto no negócio. Como testar tudo é inviável, a análise de risco define o que testar primeiro, com que profundidade e em qual camada (unidade, API ou E2E), e deixa explícito o risco residual que o time aceita ao liberar.
 
-  Na prática, faço essa análise no refinamento: uso as sessões de Três Amigos para levantar os riscos de cada história e alimentar uma matriz de probabilidade × impacto. Na Contabilizei, era a partir dela que eu definia com os times a estratégia de testes por camada.
+  Na prática, faço essa análise no refinamento: uso as sessões de Três Amigos para levantar os riscos de cada história e alimentar uma matriz de probabilidade × impacto. Na Jazz Tech, era a partir dela que eu definia com os times a estratégia de testes por camada.
 
 - **Questão 2:** O que é um teste baseado em requisitos? Cite exemplos.
 
